@@ -1,0 +1,19 @@
+@model IEnumerable<StudentMvcLab.Models.Department>
+<h1>Departments</h1>
+<a asp-action="Create" class="btn btn-primary mb-3">Add department</a>
+<div class="table-responsive">
+<table class="table table-bordered table-striped align-middle">
+    <thead><tr><th>Name</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr><td>@m.Name</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@m.Id" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@m.Id" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

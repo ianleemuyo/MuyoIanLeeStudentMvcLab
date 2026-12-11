@@ -1,0 +1,9 @@
+@model StudentMvcLab.Models.Enrollment
+<h1>Delete enrollment?</h1>
+<p><strong>Student:</strong> @Model.Student?.Name</p>
+<p><strong>Course:</strong> @Model.Course?.Title</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
