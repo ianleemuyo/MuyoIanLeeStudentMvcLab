@@ -2,6 +2,7 @@
 <h1>Delete department?</h1>
 <p><strong>Name:</strong> @Model.Name</p>
 <form asp-action="Delete" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <input type="hidden" asp-for="Id" />
     <button class="btn btn-danger">Delete</button>
     <a asp-action="Index" class="btn btn-secondary">Cancel</a>

@@ -1,0 +1,31 @@
+@model StudentMvcLab.Models.Student
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h1 class="h4 mb-0">@Model.Name</h1>
+        <span class="badge bg-primary">@Model.Course</span>
+    </div>
+    <div class="card-body">
+        <p><strong>Student ID:</strong> @Model.Id</p>
+        <p class="mb-0"><strong>Age:</strong> @Model.Age</p>
+    </div>
+</div>
+<h2 class="h5">Enrolled courses</h2>
+@if (Model.Enrollments.Any())
+{
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead><tr><th>Enrollment ID</th><th>Course Title</th><th>Department</th></tr></thead>
+        <tbody>
+        @foreach (var e in Model.Enrollments)
+        {
+            <tr><td>@e.Id</td><td>@e.Course?.Title</td><td>@e.Course?.Department?.Name</td></tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">This student is not enrolled in any courses yet.</div>
+}
+<a asp-action="Index" class="btn btn-secondary">Back to Students</a>

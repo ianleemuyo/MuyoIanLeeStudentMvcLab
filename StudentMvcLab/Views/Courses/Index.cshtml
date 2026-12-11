@@ -1,6 +1,16 @@
 @model IEnumerable<StudentMvcLab.Models.Course>
 <h1>Courses</h1>
 <a asp-action="Create" class="btn btn-primary mb-3">Add course</a>
+<div class="card mb-3"><div class="card-body">
+    <form asp-action="Index" method="get" class="row g-2 align-items-end">
+        <div class="col-md-5"><label for="searchString" class="form-label">Search course title</label>
+            <input id="searchString" name="searchString" value="@ViewBag.CurrentSearch" class="form-control" /></div>
+        <div class="col-md-4"><label for="departmentId" class="form-label">Filter by department</label>
+            <select id="departmentId" name="departmentId" asp-items="ViewBag.Departments" class="form-select"><option value="">All departments</option></select></div>
+        <div class="col-md-3"><button class="btn btn-primary">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a></div>
+    </form>
+</div></div>
 <div class="table-responsive">
 <table class="table table-bordered table-striped align-middle">
     <thead><tr><th>Title</th><th>Department</th><th>Actions</th></tr></thead>

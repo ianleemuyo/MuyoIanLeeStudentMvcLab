@@ -13,6 +13,17 @@ public class StudentsController : Controller
 
     public async Task<IActionResult> Index() => View(await _context.Students.ToListAsync());
 
+    public async Task<IActionResult> Details(int id)
+    {
+        var student = await _context.Students
+            .Include(s => s.Enrollments)
+                .ThenInclude(e => e.Course)
+                    .ThenInclude(c => c!.Department)
+            .FirstOrDefaultAsync(s => s.Id == id);
+
+        return student == null ? NotFound() : View(student);
+    }
+
     public async Task<IActionResult> Create() { return View(); }
 
     [HttpPost, ValidateAntiForgeryToken]

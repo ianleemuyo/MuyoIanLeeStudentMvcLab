@@ -50,8 +50,15 @@ public class DepartmentsController : Controller
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var model = await _context.Departments.FindAsync(id);
-        if (model != null) { _context.Departments.Remove(model); await _context.SaveChangesAsync(); }
+        var model = await _context.Departments.Include(d => d.Courses).FirstOrDefaultAsync(d => d.Id == id);
+        if (model == null) return NotFound();
+        if (model.Courses.Any())
+        {
+            ModelState.AddModelError("", "Cannot delete this department because it still has assigned courses.");
+            return View("Delete", model);
+        }
+        _context.Departments.Remove(model);
+        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 }
